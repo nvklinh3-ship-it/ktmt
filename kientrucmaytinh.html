@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tra cứu Đáp án — Kiến trúc Máy tính (125 câu)</title>
+  <style>
+    :root {
+      --bg: #eef2ff;
+      --surface: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 28px 16px 56px;
+      text-align: center;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: .2px; }
+    .hero p { margin: 0; opacity: .92; font-size: 14.5px; }
+
+    .container {
+      max-width: 940px;
+      margin: -34px auto 40px;
+      padding: 0 16px;
+    }
+
+    .search-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, .08);
+      border: 1px solid rgba(226, 232, 240, .85);
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      font-size: 15px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, .12);
+    }
+
+    select, .btn {
+      padding: 12px 14px;
+      font-size: 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn {
+      background: #f1f5f9;
+      font-weight: 600;
+      border-color: transparent;
+    }
+    .btn:hover { background: #e2e8f0; }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+    }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .q-num { font-weight: 700; color: var(--primary-dark); font-size: 14px; }
+    .q-text { font-size: 16px; font-weight: 600; line-height: 1.5; margin-bottom: 12px; }
+
+    .answer-box {
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-border);
+      color: var(--ok-text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14.5px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .exp-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 9px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--surface);
+      border-radius: 14px;
+      color: var(--muted);
+      border: 1px dashed #cbd5e1;
+    }
+
+    mark { background: #fef08a; color: #0f172a; padding: 0 2px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Tra cứu nhanh Đáp án — Kiến trúc Máy tính</h1>
+    <p>125 câu hỏi (Phần I – Phần VI) • Gõ từ khóa hoặc số câu để xem ngay đáp án đúng</p>
+  </header>
+
+  <main class="container">
+    <section class="search-card">
+      <div class="search-row">
+        <input id="qSearch" class="search-input" type="text" placeholder="Tìm câu hỏi, từ khóa, đáp án (vd: ENIAC, SRAM, bus, 118)..." autocomplete="off" />
+        <select id="partFilter">
+          <option value="ALL">Tất cả (125 câu)</option>
+          <option value="I">Phần I (1–12)</option>
+          <option value="II">Phần II (13–30)</option>
+          <option value="III">Phần III (31–48)</option>
+          <option value="IV">Phần IV (49–95)</option>
+          <option value="V">Phần V (96–114)</option>
+          <option value="VI">Phần VI (115–125)</option>
+        </select>
+        <button class="btn" id="clearBtn" type="button">Xóa</button>
+      </div>
+      <div class="meta-bar">
+        <span id="resultCount">Đang tải...</span>
+        <span class="badge">Hỗ trợ có dấu &amp; không dấu</span>
+      </div>
+    </section>
+
+    <section id="results"></section>
+  </main>
+
+  <script>
+    const DATA = [
+      { id: 1, part: "I", q: "Máy tính điện tử ENIAC sử dụng linh kiện chủ yếu nào?", ans: "C. Đèn điện tử", exp: "ENIAC (1945) là máy tính điện tử thế hệ thứ nhất, dùng khoảng 18.000 đèn điện tử chân không." },
+      { id: 2, part: "I", q: "Trong các phát biểu sau, phát biểu nào đúng?", ans: "A. Phần cứng của máy tính bao gồm các đối tượng vật lý như: bản mạch chính, bộ nhớ RAM, ROM, đĩa cứng, màn hình", exp: "Phần cứng chỉ gồm các thành phần vật lý hữu hình; chương trình trong ROM là firmware." },
+      { id: 3, part: "I", q: "Theo mô hình cấu trúc tổng quát, phương án nào liệt kê đầy đủ nhất các thành phần cơ bản của hệ thống máy tính?", ans: "D. Bộ nhớ trong, CPU, bộ nhớ ngoài, khối phối ghép vào/ra và thiết bị ngoại vi", exp: "Gồm đủ 5 thành phần cơ bản trong mô hình cấu trúc tổng quát." },
+      { id: 4, part: "I", q: "Firmware (phần mềm điều khiển nhúng) trong máy tính là gì?", ans: "A. Phần mềm được lưu trong bộ nhớ không mất dữ liệu của thiết bị để điều khiển hoạt động phần cứng", exp: "Firmware nạp cố định trong ROM, EEPROM, Flash để khởi động và điều khiển phần cứng." },
+      { id: 5, part: "I", q: "Một ví dụ về firmware trong máy tính là:", ans: "B. Chương trình điều khiển trong ROM BIOS", exp: "ROM BIOS (hoặc UEFI) là ví dụ điển hình của firmware." },
+      { id: 6, part: "I", q: "Việc trao đổi dữ liệu giữa thiết bị ngoại vi và máy tính được thực hiện qua:", ans: "B. Một cổng giao tiếp", exp: "Thiết bị ngoại vi trao đổi qua các cổng giao tiếp vào/ra (I/O port)." },
+      { id: 7, part: "I", q: "Phần mềm của máy tính là:", ans: "C. Tập hợp các chương trình và dữ liệu điều khiển máy tính hoạt động", exp: "Phần mềm là tập hợp chương trình, chỉ thị và dữ liệu điều khiển phần cứng." },
+      { id: 8, part: "I", q: "Theo mô hình CPU cơ bản, bộ phận nào sau đây không thuộc CPU?", ans: "A. Bộ điều khiển thiết bị ngoại vi độc lập", exp: "CPU cơ bản gồm ALU, CU và tập thanh ghi; bộ điều khiển ngoại vi nằm ngoài CPU." },
+      { id: 9, part: "I", q: "Theo mô hình CPU cơ bản, bộ phận nào sau đây không thuộc CPU?", ans: "A. Bộ nhớ chính RAM", exp: "RAM kết nối với CPU qua bus hệ thống, không nằm trong cấu trúc cơ bản của CPU." },
+      { id: 10, part: "I", q: "Theo mô hình CPU cơ bản, bộ phận nào sau đây thuộc CPU?", ans: "C. Tập các thanh ghi đa năng", exp: "Tập thanh ghi đa năng nằm bên trong CPU." },
+      { id: 11, part: "I", q: "Vì sao RAM được gọi là bộ nhớ truy cập ngẫu nhiên?", ans: "B. Có thể truy cập trực tiếp ô nhớ theo địa chỉ mà không cần duyệt tuần tự", exp: "Truy cập ngẫu nhiên cho phép đọc/ghi trực tiếp qua địa chỉ." },
+      { id: 12, part: "I", q: "Người ta đánh giá sự phát triển của máy tính điện tử số qua các giai đoạn dựa vào tiêu chí nào trong các tiêu chí sau đây?", ans: "D. Tất cả các tiêu chí", exp: "Đánh giá qua tốc độ tính toán, mức độ tích hợp vi mạch và chức năng xử lý." },
+
+      { id: 13, part: "II", q: "Thông tin được lưu trữ và truyền bên trong máy tính dưới dạng:", ans: "A. Nhị phân", exp: "Mọi thông tin đều biểu diễn dưới dạng chuỗi bit nhị phân (0 và 1)." },
+      { id: 14, part: "II", q: "Hệ đếm là gì?", ans: "C. Tập hợp các ký hiệu và quy tắc sử dụng chúng để biểu diễn và xác định giá trị các số", exp: "Hệ đếm gồm ký hiệu và quy tắc xác định giá trị số." },
+      { id: 15, part: "II", q: "Trong hệ đếm thập phân, giá trị đóng góp của mỗi chữ số phụ thuộc vào:", ans: "C. Bản thân chữ số đó và vị trí của nó", exp: "Giá trị tại vị trí i bằng d × 10^i." },
+      { id: 16, part: "II", q: "Số 267(10) tương ứng với giá trị nhị phân nào trong các giá trị sau đây?", ans: "A. 100001011(2)", exp: "267 = 256 + 8 + 2 + 1 = 100001011(2)." },
+      { id: 17, part: "II", q: "Số 247(10) tương ứng với giá trị nhị phân nào trong các giá trị sau đây?", ans: "C. 11110111(2)", exp: "247 = 255 - 8 = 11110111(2)." },
+      { id: 18, part: "II", q: "Số 285(10) tương ứng với giá trị nhị phân nào trong các giá trị sau đây?", ans: "B. 100011101(2)", exp: "285 = 256 + 16 + 8 + 4 + 1 = 100011101(2)." },
+      { id: 19, part: "II", q: "Số 277(10) tương ứng với giá trị nhị phân nào trong các giá trị sau đây?", ans: "D. 100010101(2)", exp: "277 = 256 + 16 + 4 + 1 = 100010101(2)." },
+      { id: 20, part: "II", q: "Tổng hai số nhị phân 1010101(2) và 1101011(2) bằng số nhị phân nào trong các số sau:", ans: "A. 11000000(2)", exp: "85 + 107 = 192 = 11000000(2)." },
+      { id: 21, part: "II", q: "Tổng hai số nhị phân 1010101(2) và 1100011(2) bằng số nhị phân nào trong các số sau:", ans: "B. 10111000(2)", exp: "85 + 99 = 184 = 10111000(2)." },
+      { id: 22, part: "II", q: "Tổng hai số nhị phân 1010101(2) và 1101001(2) bằng số nhị phân nào trong các số sau:", ans: "C. 10111110(2)", exp: "85 + 105 = 190 = 10111110(2)." },
+      { id: 23, part: "II", q: "Tổng hai số nhị phân 1011101(2) và 1101011(2) bằng số nhị phân nào trong các số sau:", ans: "D. 11001000(2)", exp: "93 + 107 = 200 = 11001000(2)." },
+      { id: 24, part: "II", q: "Tổng hai số nhị phân 1001101(2) và 1101001(2) bằng số nhị phân nào trong các số sau:", ans: "C. 10110110(2)", exp: "77 + 105 = 182 = 10110110(2)." },
+      { id: 25, part: "II", q: "Tích hai số nhị phân 110(2) và 1011(2) bằng số nhị phân nào trong các số sau:", ans: "A. 1000010(2)", exp: "6 × 11 = 66 = 1000010(2)." },
+      { id: 26, part: "II", q: "Tích hai số nhị phân 1110(2) và 1011(2) bằng số nhị phân nào trong các số sau:", ans: "B. 10011010(2)", exp: "14 × 11 = 154 = 10011010(2)." },
+      { id: 27, part: "II", q: "Tích hai số nhị phân 1101(2) và 1011(2) bằng số nhị phân nào trong các số sau:", ans: "C. 10001111(2)", exp: "13 × 11 = 143 = 10001111(2)." },
+      { id: 28, part: "II", q: "Tích hai số nhị phân 1110(2) và 1010(2) bằng số nhị phân nào trong các số sau:", ans: "D. 10001100(2)", exp: "14 × 10 = 140 = 10001100(2)." },
+      { id: 29, part: "II", q: "Một bảng mã ký tự 8 bit (thường gọi là ASCII mở rộng) có tối đa bao nhiêu mã ký tự?", ans: "B. 256", exp: "2^8 = 256 mã ký tự (0 đến 255)." },
+      { id: 30, part: "II", q: "Bộ mã ASCII cơ sở gồm bao nhiêu ký tự?", ans: "A. 128", exp: "ASCII chuẩn 7 bit có 2^7 = 128 ký tự (0 đến 127)." },
+
+      { id: 31, part: "III", q: "bus hệ thống của máy tính bao gồm:", ans: "D. bus dữ liệu, bus địa chỉ và bus điều khiển", exp: "System Bus gồm 3 nhóm đường truyền chức năng." },
+      { id: 32, part: "III", q: "Chức năng của hệ thống bus trong máy tính là gì?", ans: "B. Liên kết các thành phần trong máy tính", exp: "Bus là tuyến đường truyền chung liên kết và trao đổi thông tin." },
+      { id: 33, part: "III", q: "Theo mô hình bus máy tính truyền thống, bus nào trong máy tính có nhiệm vụ là đường truyền dẫn giữa CPU và các chip hỗ trợ trung gian?", ans: "B. bus bộ vi xử lý", exp: "Processor/Local bus nối trực tiếp CPU và vi mạch hỗ trợ trung gian." },
+      { id: 34, part: "III", q: "Theo mô hình bus máy tính truyền thống, bus nào trong máy tính có nhiệm vụ là đường truyền dẫn giữa các khối của bộ vi xử lý?", ans: "A. bus trong bộ vi xử lý", exp: "Internal CPU bus nối nội bộ ALU, CU, thanh ghi." },
+      { id: 35, part: "III", q: "Theo mô hình bus máy tính truyền thống, bus nào kết nối CPU với bộ nhớ chính và bộ điều khiển vào/ra?", ans: "D. bus hệ thống", exp: "System bus kết nối CPU với RAM/ROM và bộ điều khiển I/O." },
+      { id: 36, part: "III", q: "Theo mô hình bus máy tính truyền thống, chức năng của bus hệ thống trong máy tính là gì?", ans: "B. Kết nối bộ vi xử lý với bộ nhớ chính và các bộ điều khiển vào/ra", exp: "Chức năng chính của bus hệ thống." },
+      { id: 37, part: "III", q: "Đặc điểm quan trọng của bus đồng bộ là gì?", ans: "C. Có tín hiệu đồng hồ chung điều khiển hoạt động", exp: "Bus đồng bộ dùng xung clock chung để đồng bộ hóa." },
+      { id: 38, part: "III", q: "Một trong các đặc điểm của bus đồng bộ là:", ans: "C. Mọi thao tác được thực hiện trong những khoảng thời gian là bội số của chu kỳ bus", exp: "Hoạt động theo chu kỳ cố định." },
+      { id: 39, part: "III", q: "Đặc điểm quan trọng của bus không đồng bộ là gì?", ans: "C. Không có tín hiệu đồng hồ chung điều khiển hoạt động", exp: "Dùng giao thức bắt tay (handshaking)." },
+      { id: 40, part: "III", q: "Ưu điểm của bus đồng bộ so với bus không đồng bộ là gì?", ans: "B. Dễ thiết kế và điều khiển nhờ tín hiệu đồng hồ chung", exp: "Mạch giao tiếp đơn giản hơn." },
+      { id: 41, part: "III", q: "Theo mô hình bus máy tính truyền thống, bus nào trong máy tính có nhiệm vụ kết nối các thiết bị vào/ra với bộ vi xử lý?", ans: "C. bus ngoại vi", exp: "I/O / Expansion bus kết nối thiết bị và hệ thống vào/ra với CPU." },
+      { id: 42, part: "III", q: "Theo mô hình bus máy tính truyền thống, chức năng của bus ngoại vi trong máy tính là gì?", ans: "C. Kết nối hệ thống vào/ra với bộ vi xử lý", exp: "Chức năng chính của bus ngoại vi." },
+      { id: 43, part: "III", q: "Theo mô hình bus máy tính truyền thống, chức năng của bus bộ vi xử lý trong máy tính là gì?", ans: "D. Đường truyền dẫn giữa CPU và các vi mạch hỗ trợ", exp: "Chức năng của bus bộ vi xử lý." },
+      { id: 44, part: "III", q: "Theo mô hình bus máy tính truyền thống, chức năng của bus trong bộ vi xử lý trong máy tính là gì?", ans: "A. Là đường truyền dẫn giữa các khối của bộ vi xử lý", exp: "Đường truyền nội bộ trong CPU." },
+      { id: 45, part: "III", q: "Độ rộng của bus dữ liệu song song được xác định bởi:", ans: "A. Số đường dây dữ liệu của bus", exp: "Tương ứng số bit truyền đồng thời trong một chu kỳ." },
+      { id: 46, part: "III", q: "Tần số bus đặc trưng cho:", ans: "B. Số chu kỳ đồng hồ bus trong một giây", exp: "Đo bằng Hz, MHz, GHz." },
+      { id: 47, part: "III", q: "Tham số nào cho biết số đường truyền bit song song của bus dữ liệu?", ans: "C. Độ rộng của bus", exp: "Độ rộng bus xác định số đường truyền bit song song." },
+      { id: 48, part: "III", q: "Thành phần nào có thể đóng vai trò chủ bus (bus Master)?", ans: "C. CPU hoặc bộ điều khiển vào/ra có hỗ trợ chức năng bus master", exp: "Ví dụ bộ điều khiển DMA cũng có thể giành quyền bus." },
+
+      { id: 49, part: "IV", q: "Khái niệm truy cập ngẫu nhiên đối với bộ nhớ có ý nghĩa như thế nào?", ans: "C. Có thể truy cập trực tiếp bất kỳ ô nhớ nào mà không cần duyệt tuần tự từ đầu", exp: "Định vị và truy cập trực tiếp theo địa chỉ." },
+      { id: 50, part: "IV", q: "Xét phương thức truy cập theo địa chỉ, các bộ nhớ nào sau đây có thể truy cập ngẫu nhiên?", ans: "D. Cả ba loại trên", exp: "DRAM, ROM và cache đều hỗ trợ truy cập trực tiếp theo địa chỉ." },
+      { id: 51, part: "IV", q: "Đặc điểm của bộ nhớ cache là:", ans: "C. Thời gian truy cập nhỏ", exp: "Cache có tốc độ rất cao, dung lượng nhỏ, chi phí cao." },
+      { id: 52, part: "IV", q: "Đặc điểm của bộ nhớ cache là:", ans: "B. Cho phép truy cập nhanh hơn so với bộ nhớ DRAM", exp: "Cache (SRAM) nhanh hơn RAM chính (DRAM)." },
+      { id: 53, part: "IV", q: "Đặc điểm của ROM mặt nạ (Mask ROM) là:", ans: "B. Chỉ cho phép đọc dữ liệu", exp: "Nạp cố định khi sản xuất, không ghi/xóa khi dùng." },
+      { id: 54, part: "IV", q: "Đặc điểm của RAM thông thường (SRAM, DRAM) là:", ans: "A. Cho phép đọc và ghi dữ liệu", exp: "RAM là bộ nhớ khả biến, đọc/ghi được." },
+      { id: 55, part: "IV", q: "Đặc điểm của bộ nhớ SRAM:", ans: "B. Không phải làm tươi theo chu kỳ", exp: "Lưu bằng Flip-Flop nên giữ dữ liệu khi còn nguồn." },
+      { id: 56, part: "IV", q: "Đặc điểm của bộ nhớ DRAM:", ans: "D. Phải được làm tươi theo chu kỳ", exp: "Lưu bằng tụ điện nên bị rò rỉ điện tích theo thời gian." },
+      { id: 57, part: "IV", q: "Bộ nhớ cache của CPU thường được xây dựng từ loại bộ nhớ nào?", ans: "A. SRAM", exp: "SRAM đáp ứng tốc độ cao cho cache." },
+      { id: 58, part: "IV", q: "Chức năng của bộ nhớ cache trong máy tính là gì?", ans: "C. Lưu bản sao dữ liệu và lệnh có khả năng được CPU sử dụng lại để giảm thời gian truy cập", exp: "Tận dụng nguyên lý cục bộ." },
+      { id: 59, part: "IV", q: "Trong các bộ nhớ sau, bộ nhớ nào yêu cầu làm tươi theo chu kỳ?", ans: "B. DRAM", exp: "Chỉ DRAM cần refresh định kỳ." },
+      { id: 60, part: "IV", q: "Có thể kết luận chung về mức tiêu thụ điện năng của SRAM và DRAM khi chưa biết dung lượng, công nghệ và chế độ hoạt động không?", ans: "D. Không thể kết luận loại nào tiêu thụ năng lượng lớn hơn nếu thiếu các điều kiện so sánh", exp: "Phụ thuộc dung lượng, công nghệ, tần số và trạng thái." },
+      { id: 61, part: "IV", q: "Đặc điểm của bộ nhớ ROM là:", ans: "B. Không mất dữ liệu khi ngắt nguồn điện", exp: "ROM là bộ nhớ bất khả biến (non-volatile)." },
+      { id: 62, part: "IV", q: "Phát biểu nào sau đây đúng?", ans: "C. SRAM thường được sử dụng làm bộ nhớ cache của CPU", exp: "SRAM nhanh, không cần làm tươi." },
+      { id: 63, part: "IV", q: "Mạch chọn địa chỉ hàng và mạch chọn địa chỉ cột tạo thành mạch gì?", ans: "B. Mạch giải mã địa chỉ", exp: "Row Decoder + Column Decoder chọn đúng ô nhớ." },
+      { id: 64, part: "IV", q: "Một ô nhớ DRAM kiểu 1T1C điển hình có cấu tạo như thế nào?", ans: "B. Gồm một tụ điện và một transistor", exp: "1 Transistor – 1 Capacitor." },
+      { id: 65, part: "IV", q: "Một ô nhớ SRAM kiểu 6T điển hình có cấu tạo như thế nào?", ans: "D. Gồm sáu transistor", exp: "6 Transistors MOSFET." },
+      { id: 66, part: "IV", q: "Tốc độ truy cập của bộ nhớ SRAM so với bộ nhớ DRAM như thế nào?", ans: "B. Nhanh hơn", exp: "Flip-Flop chuyển mạch nhanh, không bị gián đoạn refresh." },
+      { id: 67, part: "IV", q: "Đối với bộ nhớ truy cập ngẫu nhiên, điều nào sau đây đúng?", ans: "B. Có thể truy cập trực tiếp ô nhớ theo địa chỉ mà không cần duyệt tuần tự", exp: "Bản chất của RAM/truy cập ngẫu nhiên." },
+      { id: 68, part: "IV", q: "Đối với bộ nhớ truy cập ngẫu nhiên, điều nào sau đây không đúng?", ans: "D. Dữ liệu trong bộ nhớ không được đọc hay ghi một cách tuần tự theo địa chỉ của bộ nhớ", exp: "Vẫn có thể đọc/ghi tuần tự, chỉ không bắt buộc." },
+      { id: 69, part: "IV", q: "Đối với bộ nhớ SRAM, điều nào sau đây đúng?", ans: "C. Thời gian truy cập nhỏ", exp: "Ưu điểm lớn nhất của SRAM là độ trễ thấp." },
+      { id: 70, part: "IV", q: "Đối với bộ nhớ SRAM, điều nào sau đây không đúng?", ans: "B. Thời gian truy cập lớn", exp: "SRAM có thời gian truy cập rất nhỏ." },
+      { id: 71, part: "IV", q: "Đối với bộ nhớ ROM, điều nào sau đây đúng?", ans: "A. Là bộ nhớ không mất dữ liệu khi ngắt nguồn điện", exp: "Đặc trưng của ROM." },
+      { id: 72, part: "IV", q: "Đối với ROM mặt nạ, điều nào sau đây không đúng?", ans: "C. Luôn có dung lượng lớn hơn bộ nhớ RAM", exp: "Dung lượng ROM thường nhỏ hơn RAM." },
+      { id: 73, part: "IV", q: "Trong các phát biểu sau, phát biểu nào đúng?", ans: "C. Bộ nhớ cache của CPU thường có tốc độ truy cập cao hơn bộ nhớ chính DRAM", exp: "Cache nhanh hơn RAM nhưng dung lượng nhỏ hơn." },
+      { id: 74, part: "IV", q: "BIOS truyền thống được lưu trong loại bộ nhớ nào?", ans: "B. ROM", exp: "Lưu trên chip ROM BIOS." },
+      { id: 75, part: "IV", q: "Dung lượng của bộ nhớ được xác định bởi:", ans: "B. Số lượng bit hoặc từ mà bộ nhớ có thể lưu trữ", exp: "Tổng số bit/byte/word lưu trữ được." },
+      { id: 76, part: "IV", q: "Firmware BIOS/UEFI trên máy tính hiện đại thường được lưu trong loại bộ nhớ nào?", ans: "D. Bộ nhớ Flash (thường là SPI NOR Flash)", exp: "Dễ cập nhật và dung lượng lớn hơn ROM cũ." },
+      { id: 77, part: "IV", q: "Đặc điểm của ROM mặt nạ (Maskable ROM) là gì?", ans: "A. Được nhà sản xuất nạp sẵn dữ liệu, người dùng không thể thay đổi dữ liệu", exp: "Ghi cố định khi chế tạo chip." },
+      { id: 78, part: "IV", q: "Đặc điểm của PROM là gì?", ans: "B. Người dùng có thể nạp dữ liệu bằng thiết bị đốt ROM. Dữ liệu đã được nạp thì không thể thay đổi được nữa", exp: "Programmable ROM (OTP)." },
+      { id: 79, part: "IV", q: "Đặc điểm của EPROM là gì?", ans: "C. Có thể lập trình bằng điện và xóa dữ liệu bằng tia cực tím", exp: "Xóa qua cửa sổ thạch anh bằng tia UV." },
+      { id: 80, part: "IV", q: "Đặc điểm của EEPROM là gì?", ans: "D. Người dùng có thể nạp hoặc xóa dữ liệu bằng điện", exp: "Electrically Erasable PROM." },
+      { id: 81, part: "IV", q: "Loại ROM nào cho phép người dùng lập trình một lần và không thể xóa để lập trình lại?", ans: "B. PROM", exp: "One-Time Programmable." },
+      { id: 82, part: "IV", q: "Loại ROM nào đã được nhà sản xuất nạp sẵn dữ liệu, người dùng không thể thay đổi dữ liệu?", ans: "A. ROM mặt nạ", exp: "Mask ROM." },
+      { id: 83, part: "IV", q: "Loại ROM nào có thể xóa dữ liệu bằng tia cực tím?", ans: "C. EPROM", exp: "UV-EPROM." },
+      { id: 84, part: "IV", q: "Trong các loại ROM sau, loại nào cho phép lập trình lại và xóa dữ liệu bằng điện?", ans: "D. EEPROM", exp: "Xóa và ghi lại bằng điện." },
+      { id: 85, part: "IV", q: "Loại bộ nhớ nào thường có dung lượng nhỏ hơn RAM và dùng để tăng tốc độ truy cập dữ liệu của CPU?", ans: "C. cache", exp: "Cache nằm giữa CPU và RAM." },
+      { id: 86, part: "IV", q: "Trong máy tính cá nhân thông thường có ổ đĩa cứng, loại bộ nhớ nào sau đây thường có dung lượng lớn nhất?", ans: "D. Ổ đĩa cứng", exp: "Cache < ROM < RAM < Ổ đĩa cứng." },
+      { id: 87, part: "IV", q: "Trong các loại bộ nhớ sau, loại nào thường có độ trễ truy cập nhỏ nhất?", ans: "C. cache", exp: "Cỡ nano-giây, gần/trong nhân CPU." },
+      { id: 88, part: "IV", q: "Trong các loại bộ nhớ sau, loại nào thường có độ trễ truy cập ngẫu nhiên lớn nhất?", ans: "D. Ổ đĩa cứng", exp: "HDD cơ học có độ trễ cỡ mili-giây." },
+      { id: 89, part: "IV", q: "Phát biểu nào sau đây đúng?", ans: "C. DRAM thường rẻ hơn SRAM tính trên mỗi bit", exp: "DRAM chỉ cần 1T1C nên mật độ cao, rẻ hơn." },
+      { id: 90, part: "IV", q: "Phát biểu nào sau đây đúng?", ans: "B. SRAM thường đắt hơn DRAM tính trên mỗi bit", exp: "SRAM dùng 6T nên tốn diện tích hơn." },
+      { id: 91, part: "IV", q: "DRAM cần thực hiện chức năng định kỳ nào để duy trì dữ liệu?", ans: "C. Làm tươi", exp: "Refresh định kỳ để nạp lại điện tích." },
+      { id: 92, part: "IV", q: "Tại sao bộ nhớ DRAM phải được làm tươi?", ans: "B. Vì điện tích trong tụ điện bị rò rỉ theo thời gian, nếu không làm tươi thì dữ liệu sẽ bị mất", exp: "Tụ điện rò rỉ điện tích theo thời gian." },
+      { id: 93, part: "IV", q: "Vì sao SRAM thường được ưu tiên cho các bộ nhớ dung lượng nhỏ cần tốc độ cao?", ans: "A. Vì SRAM có độ trễ thấp và không cần làm tươi định kỳ", exp: "Lý tưởng cho cache." },
+      { id: 94, part: "IV", q: "Bộ nhớ DRAM lưu trữ thông tin bằng gì?", ans: "A. Tụ điện", exp: "DRAM dùng tụ điện; SRAM dùng Flip-Flop." },
+      { id: 95, part: "IV", q: "Điểm chung của RAM, ROM và thiết bị lưu trữ số là gì?", ans: "D. Đều lưu trữ thông tin dưới dạng các bit nhị phân", exp: "Mọi bộ nhớ số đều lưu bit 0/1." },
+
+      { id: 96, part: "V", q: "Đặc điểm của bộ nhớ ngoài so với bộ nhớ chính RAM của máy tính là:", ans: "C. Không mất dữ liệu khi mất nguồn", exp: "Lưu trữ bền vững khi tắt điện." },
+      { id: 97, part: "V", q: "Một ưu điểm của bộ nhớ ngoài so với bộ nhớ chính RAM của máy tính là:", ans: "B. Dung lượng lớn", exp: "Hàng trăm GB đến nhiều TB." },
+      { id: 98, part: "V", q: "So với bộ nhớ chính RAM, bộ nhớ ngoài của máy tính có ưu điểm là:", ans: "B. Không bị mất dữ liệu khi mất nguồn", exp: "Bảo toàn dữ liệu lâu dài." },
+      { id: 99, part: "V", q: "Trong các khối sau, khối nào không thuộc hệ thống hỗ trợ vào/ra?", ans: "D. Các thanh ghi đa năng", exp: "Thanh ghi đa năng nằm trong CPU." },
+      { id: 100, part: "V", q: "Trong các thiết bị sau, thiết bị nào không phải là thiết bị ngoại vi:", ans: "B. RAM", exp: "RAM là bộ nhớ chính." },
+      { id: 101, part: "V", q: "Chức năng của hệ thống hỗ trợ vào/ra là:", ans: "B. Đảm bảo việc trao đổi dữ liệu giữa máy tính và các thiết bị ngoại vi", exp: "Kết nối, điều khiển và trao đổi dữ liệu I/O." },
+      { id: 102, part: "V", q: "Đặc điểm của thiết bị lưu trữ ngoài là:", ans: "C. Không mất dữ liệu khi mất nguồn", exp: "Lưu trữ lâu dài." },
+      { id: 103, part: "V", q: "Các công nghệ thường dùng trong thiết bị lưu trữ ngoài là gì?", ans: "B. Lưu trữ từ, quang và bộ nhớ bán dẫn không mất dữ liệu (Flash)", exp: "HDD, CD/DVD/Blu-ray, SSD/USB." },
+      { id: 104, part: "V", q: "Trong các giá trị sau, giá trị nào có thể là kích thước của đĩa mềm?", ans: "C. 3.5 inches", exp: "Ba chuẩn phổ biến: 8 inch, 5.25 inch và 3.5 inch." },
+      { id: 105, part: "V", q: "Trong các giá trị sau, giá trị nào có thể là kích thước của đĩa mềm?", ans: "D. 5.25 inches", exp: "Chuẩn đĩa mềm 5.25 inch." },
+      { id: 106, part: "V", q: "Trong các giá trị sau, giá trị nào có thể là kích thước của đĩa mềm?", ans: "A. 8 inches", exp: "Thế hệ chuẩn đầu tiên của IBM." },
+      { id: 107, part: "V", q: "Ổ đĩa mềm 3,5 inch loại 1,44 MB thông dụng thường quay với tốc độ bao nhiêu?", ans: "B. 300 vòng/phút", exp: "Chuẩn 300 RPM." },
+      { id: 108, part: "V", q: "Tốc độ quay của động cơ điều khiển ổ đĩa mềm 5.25 inches (mật độ cao - HD) thường bằng:", ans: "C. 360 vòng/phút", exp: "Chuẩn 360 RPM." },
+      { id: 109, part: "V", q: "Tốc độ quay của ổ đĩa cứng có thể lấy giá trị nào trong số các giá trị sau đây?", ans: "B. 7200 vòng/phút", exp: "Phổ biến 5400 hoặc 7200 RPM." },
+      { id: 110, part: "V", q: "Ưu điểm của thiết bị lưu trữ ngoài là:", ans: "B. Dung lượng lớn", exp: "Dung lượng lớn và chi phí/GB thấp." },
+      { id: 111, part: "V", q: "Một ưu điểm của thiết bị lưu trữ ngoài so với bộ nhớ chính RAM của máy tính là:", ans: "B. Không bị mất dữ liệu khi mất nguồn", exp: "Khác RAM mất dữ liệu khi tắt nguồn." },
+      { id: 112, part: "V", q: "Thiết bị nào sau đây là thiết bị ngoại vi nhưng không có chức năng chính là lưu trữ dữ liệu?", ans: "D. Máy in", exp: "Thiết bị xuất thông tin ra giấy." },
+      { id: 113, part: "V", q: "Chức năng nào sau đây không phải là của ổ đĩa cứng?", ans: "D. Trực tiếp thực hiện các phép toán số học và logic của CPU", exp: "Phép toán số học/logic do ALU trong CPU thực hiện." },
+      { id: 114, part: "V", q: "Trong các thiết bị sau, thiết bị nào là thiết bị ngoại vi?", ans: "C. Máy in", exp: "RAM, cache, Mainboard thuộc lõi hệ thống." },
+
+      { id: 115, part: "VI", q: "Chức năng của bộ vi xử lý trong máy tính là gì?", ans: "B. Đọc dữ liệu từ bộ nhớ, xử lý theo từng câu lệnh và ghi kết quả vào bộ nhớ hay thiết bị ngoại vi", exp: "Chu trình nhận lệnh, giải mã, thực thi và ghi kết quả." },
+      { id: 116, part: "VI", q: "Thành phần nào sau đây không phải là một bộ phận của bộ vi xử lý?", ans: "D. bus hệ thống", exp: "CPU gồm ALU, CU, thanh ghi; bus hệ thống nằm ngoài CPU." },
+      { id: 117, part: "VI", q: "Trong bộ vi xử lý 8086, khối thực thi lệnh EU gồm các thành phần chính nào?", ans: "A. ALU, CU và các thanh ghi", exp: "8086 chia làm BIU và EU." },
+      { id: 118, part: "VI", q: "Trong đại số Boole, ba phép toán logic cơ bản nhất là gì?", ans: "B. AND (nhân logic), OR (cộng logic) và NOT (bù logic)", exp: "Ba phép toán nền tảng của đại số Boole." },
+      { id: 119, part: "VI", q: "Theo các luật cơ bản của đại số Boole, đẳng thức nào sau đây là đúng?", ans: "C. A + Ā = 1", exp: "Luật phần tử bù trong đại số Boole." },
+      { id: 120, part: "VI", q: "Cổng logic nào cho đầu ra bằng 1 khi và chỉ khi tất cả các đầu vào của nó đều bằng 0?", ans: "B. NOR", exp: "Phủ định của OR: NOR bằng 1 chỉ khi mọi đầu vào bằng 0." },
+      { id: 121, part: "VI", q: "Cổng logic 2 đầu vào nào cho đầu ra bằng 1 khi hai tín hiệu đầu vào có giá trị khác nhau?", ans: "C. XOR", exp: "Exclusive OR: 0⊕1 = 1, 1⊕0 = 1." },
+      { id: 122, part: "VI", q: "Theo định lý De Morgan, (A + B)̄ (phép bù của A + B) tương đương với biểu thức nào?", ans: "B. Ā · B̄", exp: "NOT(A + B) = Ā · B̄." },
+      { id: 123, part: "VI", q: "Vì sao hai cổng NAND và NOR được gọi là các cổng phổ dụng (universal gates)?", ans: "C. Vì chỉ cần dùng riêng cổng NAND hoặc riêng cổng NOR vẫn có thể tạo ra mọi hàm và cổng logic khác", exp: "Tạo được NOT, AND, OR và mọi mạch logic." },
+      { id: 124, part: "VI", q: "Đặc điểm cốt lõi để phân biệt mạch tổ hợp và mạch tuần tự là gì?", ans: "C. Mạch tổ hợp có đầu ra chỉ phụ thuộc vào đầu vào hiện tại; mạch tuần tự có đầu ra phụ thuộc vào trạng thái đã lưu, và có thể phụ thuộc vào đầu vào hiện tại", exp: "Mạch tuần tự có phần tử nhớ (Flip-Flop)." },
+      { id: 125, part: "VI", q: "Khi rút gọn biểu thức đại số Boole F(A, B) = A·B + A·B̄ + Ā·B, ta thu được kết quả tối giản nào sau đây?", ans: "B. F = A + B", exp: "A·B + A·B̄ = A; A + Ā·B = (A + Ā)(A + B) = A + B." }
+    ];
+
+    const searchEl = document.getElementById("qSearch");
+    const partEl = document.getElementById("partFilter");
+    const resultsEl = document.getElementById("results");
+    const countEl = document.getElementById("resultCount");
+    const clearBtn = document.getElementById("clearBtn");
+
+    function normalizeVN(str) {
+      return String(str)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function highlight(text, rawQuery) {
+      const safe = escapeHTML(text);
+      const q = rawQuery.trim();
+      if (!q) return safe;
+      const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
+      return safe.replace(re, "<mark>$1</mark>");
+    }
+
+    function render() {
+      const raw = searchEl.value.trim();
+      const qNorm = normalizeVN(raw);
+      const part = partEl.value;
+
+      const filtered = DATA.filter(item => {
+        if (part !== "ALL" && item.part !== part) return false;
+        if (!qNorm) return true;
+        const haystack = normalizeVN(`cau ${item.id} ${item.id} ${item.q} ${item.ans} ${item.exp}`);
+        return haystack.includes(qNorm);
+      });
+
+      countEl.textContent = `Tìm thấy ${filtered.length} / ${DATA.length} câu`;
+
+      if (!filtered.length) {
+        resultsEl.innerHTML = `<div class="empty">Không tìm thấy câu nào khớp với <b>"${escapeHTML(raw)}"</b>.</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = filtered.map(item => `
+        <article class="q-card">
+          <div class="q-head">
+            <span class="q-num">Câu ${item.id}</span>
+            <span class="badge">Phần ${item.part}</span>
+          </div>
+          <div class="q-text">${highlight(item.q, raw)}</div>
+          <div class="answer-box">✓ Đáp án đúng: ${highlight(item.ans, raw)}</div>
+          <div class="exp-box"><b>Giải thích:</b> ${highlight(item.exp, raw)}</div>
+        </article>
+      `).join("");
+    }
+
+    searchEl.addEventListener("input", render);
+    partEl.addEventListener("change", render);
+    clearBtn.addEventListener("click", () => {
+      searchEl.value = "";
+      partEl.value = "ALL";
+      searchEl.focus();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
